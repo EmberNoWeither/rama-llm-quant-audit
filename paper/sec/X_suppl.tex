@@ -1,0 +1,170 @@
+\clearpage
+\setcounter{page}{1}
+\maketitlesupplementary
+\appendix
+
+\section{Complete Proofs of Propositions 1 and 2}
+\label{app:proofs}
+
+Throughout, let $M \ge 2$, $w_{\max} \in (1/M, 1)$, and $\mathcal{W} := \{w \in \mathbb{R}^M : \sum_{i=1}^M w_i = 1,\; 0 \le w_i \le w_{\max}\;\forall i\}$. Since $u := \frac{1}{M}\mathbf{1}$ satisfies $0 < 1/M < w_{\max}$ and $\sum_i u_i = 1$, $\mathcal{W}$ is compact, convex, and has non-empty relative interior, so Slater's condition holds. Set $K_{\max} := \lceil 1/w_{\max} \rceil - 1$; because $1/w_{\max} < M$ and $M \in \mathbb{Z}$, we always have $1 \le K_{\max} + 1 = \lceil 1/w_{\max} \rceil \le M$.
+
+\subsection{Proof of Proposition~\ref{prop:l2_vs_kl}}
+\begin{proof}
+Let $\pi \in \Delta^{M-1}$ satisfy $\pi_i > 0\;\forall i$ and $\max_i \pi_i > w_{\max}$, so $C_0 := \{i : \pi_i > w_{\max}\}$ is non-empty and $\Delta_{\mathrm{ex}} := \sum_{i\in C_0}(\pi_i - w_{\max}) > 0$. Since $|C_0| w_{\max} < \sum_{i\in C_0}\pi_i \le 1 < M w_{\max}$, we have $M - |C_0| \ge 1$.
+
+\paragraph{Part 1 ($L_2$ additive leakage).}
+Since $\frac{1}{2}\|w - \pi\|_2^2$ is strictly convex on compact $\mathcal{W}$, $w^{L_2}$ exists and is unique. Forming the Lagrangian with $\lambda_i, \mu_i \ge 0$,
+\begin{align*}
+  \mathcal{L}_{L_2}(w,\nu,\lambda,\mu)
+  &= \tfrac{1}{2}\sum_{i=1}^M (w_i - \pi_i)^2 - \nu\!\left(\sum_{i=1}^M w_i - 1\right) \\
+  &\quad - \sum_{i=1}^M \lambda_i w_i + \sum_{i=1}^M \mu_i(w_i - w_{\max}),
+\end{align*}
+KKT stationarity gives $w_i^{L_2} - \pi_i - \nu^* - \lambda_i + \mu_i = 0$. By complementary slackness ($\lambda_i w_i^{L_2} = 0$, $\mu_i(w_i^{L_2} - w_{\max}) = 0$), $w_i^{L_2} = \mathrm{clip}_{[0, w_{\max}]}(\pi_i + \nu^*)$, where $\nu^*$ solves $g(\nu) := \sum_{i=1}^M \mathrm{clip}_{[0, w_{\max}]}(\pi_i + \nu) = 1$.
+
+At $\nu = 0$, since $\pi_i > 0$,
+\begin{align*}
+  g(0) &= \sum_{i=1}^M \min(w_{\max}, \pi_i) \\
+       &= \sum_{i=1}^M \pi_i - \sum_{i \in C_0}(\pi_i - w_{\max}) = 1 - \Delta_{\mathrm{ex}} < 1.
+\end{align*}
+Because $g$ is continuous and non-decreasing, any root $\nu^*$ of $g(\nu) = 1$ satisfies $\nu^* > 0$. Thus $\pi_i + \nu^* > 0\;\forall i$, so the lower clip never binds and $w_i^{L_2} = \min(w_{\max}, \pi_i + \nu^*)$. Since $w_i^{L_2} \le \pi_i + \nu^*$ for every $i \notin C_0$, summing over all $i$ yields
+\begin{align*}
+  1 = \sum_{i=1}^M w_i^{L_2}
+  &\le \sum_{i \in C_0} w_{\max} + \sum_{i \notin C_0}(\pi_i + \nu^*) \\
+  &= 1 - \Delta_{\mathrm{ex}} + (M - |C_0|)\nu^*.
+\end{align*}
+Rearranging gives $\nu^* \ge \frac{\Delta_{\mathrm{ex}}}{M - |C_0|} > 0$. Moreover, $U_{L_2} := \{i : \pi_i + \nu^* < w_{\max}\}$ is non-empty (otherwise $1 = M w_{\max} > 1$), and every $j \in U_{L_2}$ receives $w_j^{L_2} = \pi_j + \nu^* \ge \frac{\Delta_{\mathrm{ex}}}{M - |C_0|}$, bounded away from zero even as $\pi_j \to 0^+$.
+
+\paragraph{Part 2 (KL multiplicative support preservation).}
+Since $D_{\mathrm{KL}}(w\|\pi)$ (with $0\log 0 := 0$) is continuous and strictly convex on compact $\mathcal{W}$, $w^{\mathrm{KL}}$ is unique. If $w_j^{\mathrm{KL}} = 0$ for some $j$, choose $k$ with $w_k^{\mathrm{KL}} > 0$ and define $w(\varepsilon) := w^{\mathrm{KL}} + \varepsilon(e_j - e_k) \in \mathcal{W}$ for small $\varepsilon > 0$. Then
+\[
+  \left.\frac{d}{d\varepsilon^+} D_{\mathrm{KL}}(w(\varepsilon)\|\pi)\right|_{\varepsilon=0}
+  = \lim_{\varepsilon \to 0^+}\!\left(\log\frac{\varepsilon}{\pi_j} - \log\frac{w_k^{\mathrm{KL}}}{\pi_k}\right) = -\infty,
+\]
+contradicting optimality. Thus $w_i^{\mathrm{KL}} > 0\;\forall i$, so $\lambda_i = 0$ and KKT stationarity reads
+\[
+  \log\frac{w_i^{\mathrm{KL}}}{\pi_i} + 1 - \alpha + \mu_i = 0,
+  \quad \mu_i \ge 0,\; \mu_i(w_i^{\mathrm{KL}} - w_{\max}) = 0.
+\]
+Setting $\gamma^* := e^{\alpha - 1} > 0$, complementary slackness gives $w_i^{\mathrm{KL}} = \min(w_{\max}, \gamma^* \pi_i)$, where $\gamma^*$ solves $h(\gamma) := \sum_{i=1}^M \min(w_{\max}, \gamma \pi_i) = 1$. Since $h(1) = 1 - \Delta_{\mathrm{ex}} < 1$, monotonicity enforces $\gamma^* > 1$.
+
+Now set $\gamma_0 := w_{\max}/\pi_{(K_{\max}+1)}$, and let $S_+$ be a set of $K_{\max}+1 = \lceil 1/w_{\max} \rceil$ indices attaining the largest $\pi_i$. For each $i \in S_+$, $\gamma_0\pi_i \ge w_{\max}$. If $K_{\max}+1 < M$, then the remaining coordinates contribute strictly positive mass, so $h(\gamma_0) > (K_{\max}+1)w_{\max} \ge 1 = h(\gamma^*)$. If $K_{\max}+1 = M$, then $h(\gamma_0) = M w_{\max} > 1 = h(\gamma^*)$ since $w_{\max} > 1/M$. In either case $h(\gamma_0) > h(\gamma^*)$, forcing $\gamma^* < \gamma_0$ by monotonicity of $h$, and thus $w_j^{\mathrm{KL}} \le \gamma^*\pi_j < \frac{w_{\max}}{\pi_{(K_{\max}+1)}}\pi_j$ for all $j$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:full_rama}}
+\begin{proof}
+Write $\pi := \pi_{\mathrm{safe}}$ for brevity.
+
+\paragraph{Part 1 (Local Hessian equivalence).}
+On $\mathrm{int}(\mathcal{W})$, $\partial_{w_i}\Phi_{\mathrm{KL}}(w) = \frac{\eta\bar{\sigma}_t^2}{M}(\log(w_i/\pi_i) + 1)$, so
+\[
+  \nabla^2 \Phi_{\mathrm{KL}}(w) = \frac{\eta\bar{\sigma}_t^2}{M}\,\mathrm{diag}\!\left(\frac{1}{w_1},\dots,\frac{1}{w_M}\right).
+\]
+At $u = \frac{1}{M}\mathbf{1}$, $\nabla^2\Phi_{\mathrm{KL}}(u) = \eta\bar{\sigma}_t^2 I_M = \nabla^2\Phi_{L_2}(u)$, and $\partial^2_{w_j}\Phi_{\mathrm{KL}}(w) = \frac{\eta\bar{\sigma}_t^2}{M w_j} \to +\infty$ as $w_j \to 0^+$.
+
+\paragraph{Part 2 (Risk-coupled tail suppression bound).}
+Let $R_t(w) := \frac{1}{2}w^\top\hat{\Sigma}_t w + \frac{1}{2}\kappa_\beta\hat{\sigma}_{m,t}^2(\hat{\beta}_t^\top w)^2$. Since $\hat{\Sigma}_t\succeq 0$, $\kappa_\beta,c_{\mathrm{turn}}\ge 0$, and $\frac{\eta}{M}\bar{\sigma}_t^2 > 0$, the total objective $\mathcal{J}_t^{\mathrm{KL}}(w) = R_t(w) + \Phi_{\mathrm{KL}}(w) + c_{\mathrm{turn}}\|w - w_{t-1}\|_1$ is continuous and strictly convex on compact $\mathcal{W}$, with unique minimizer $w^* := w_t^*$.
+
+First, for all $w \in \mathcal{W}$ and every $i$, $g(w) := \nabla R_t(w) = \hat{\Sigma}_t w + \kappa_\beta\hat{\sigma}_{m,t}^2(\hat{\beta}_t^\top w)\hat{\beta}_t$ satisfies
+\begin{align*}
+  |g_i(w)| &\le \sum_{l=1}^M |\hat{\Sigma}_{t,il}| w_l + \kappa_\beta\hat{\sigma}_{m,t}^2\!\left(\sum_{l=1}^M |\hat{\beta}_{t,l}| w_l\right)\!|\hat{\beta}_{t,i}| \\
+           &\le \max_{a,b}|\hat{\Sigma}_{t,ab}| + \kappa_\beta\hat{\sigma}_{m,t}^2\|\hat{\beta}_t\|_\infty^2 =: G_t.
+\end{align*}
+Second, $w_i^* > 0\;\forall i$: if $w_j^* = 0$, moving along $w(\varepsilon) = w^* + \varepsilon(e_j - e_k) \in \mathcal{W}$ (with $w_k^* > 0$) gives a finite right directional derivative $\le 2G_t + 2c_{\mathrm{turn}}$ for $R_t + c_{\mathrm{turn}}\|\cdot\|_1$ but $-\infty$ for $\Phi_{\mathrm{KL}}$, contradicting optimality.
+
+Third, let $C^* := \{i : w_i^* = w_{\max}\}$ and $U^* := \{1,\dots,M\}\setminus C^*$. Since $w_i^* > 0\;\forall i$ and $M w_{\max} > 1$, we have $U^* \ne \emptyset$ and $\sum_{k\in U^*} w_k^* > 0$. Hence $|C^*| w_{\max} = 1 - \sum_{k\in U^*} w_k^* < 1$, implying $|C^*| \le \lceil 1/w_{\max}\rceil - 1 = K_{\max}$. By the pigeonhole principle, at least one of the $K_{\max}+1 \le M$ indices with largest $\pi_i$ belongs to $U^*$, so $\sum_{k\in U^*}\pi_k \ge \pi_{(K_{\max}+1)} > 0$.
+
+Fourth, by Slater's condition and $w_i^* > 0$ ($\lambda_i = 0$), there exist $\alpha \in \mathbb{R}$, $\mu_i \ge 0$ ($\mu_k = 0\;\forall k\in U^*$), and $s \in \partial\|w^* - w_{t-1}\|_1 \subseteq [-1, 1]^M$ such that for all $i$,
+\[
+  g_i(w^*) + c_{\mathrm{turn}} s_i + \frac{\eta\bar{\sigma}_t^2}{M}\!\left(\log\frac{w_i^*}{\pi_i} + 1\right) - \alpha + \mu_i = 0.
+\]
+Subtracting any $k \in U^*$ ($\mu_k = 0$) from any $j \in \{1,\dots,M\}$ ($\mu_j \ge 0$) gives
+\begin{align*}
+  \frac{\eta\bar{\sigma}_t^2}{M}\log\!\left(\frac{w_j^*\,\pi_k}{\pi_j\,w_k^*}\right)
+  &= \big(g_k(w^*) - g_j(w^*)\big) + c_{\mathrm{turn}}(s_k - s_j) - \mu_j \\
+  &\le 2G_t + 2c_{\mathrm{turn}}.
+\end{align*}
+Setting $B_t := \frac{2M(G_t + c_{\mathrm{turn}})}{\eta\bar{\sigma}_t^2}$ and exponentiating yields $w_j^*\pi_k \le w_k^*\pi_j e^{B_t}$ for every $k \in U^*$. Summing over $k \in U^*$ gives $w_j^*\sum_{k\in U^*}\pi_k \le (\sum_{k\in U^*} w_k^*)\pi_j e^{B_t} \le \pi_j e^{B_t}$, and dividing by $\sum_{k\in U^*}\pi_k \ge \pi_{(K_{\max}+1)} > 0$ yields~\cref{eq:tail_bound}.
+\end{proof}
+
+\newpage
+\section{Complete 16-Strategy Audit and Fidelity Table}
+\label{app:strategies}
+
+\cref{tab:all16} reports per-strategy replay fidelity (daily return Pearson $r$ vs.\ official EP013 Freqtrade 2026.6), pre-$T_0$ Stage~1 audit diagnostics ($\hat{\beta}_{\mathrm{dev}}$, $\mathrm{DSR}_\alpha$, $S_{\mathrm{reg}}$, prior $\pi_i$), and held-out official EP013 OOS outcomes for all 16 primary LLM agents.
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Per-strategy replay fidelity, ex-ante Stage~1 audit diagnostics ($<T_0$), and held-out official EP013 OOS metrics ($M=16$, sorted by OOS Sharpe).} Entries trace verbatim to \texttt{results/b0\_fidelity\_and\_dsr\_calibration.json} and \texttt{results/b1\_strategy\_audit\_table.csv}.}
+  \label{tab:all16}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcrrrrrrrrrr@{}}
+    \toprule
+    Strategy & Vendor & TF & $r_{\mathrm{replay}}$ & $K_i$ & $\mathrm{SR}_{\mathrm{val}}$ & $\hat{\beta}_{\mathrm{dev}}$ & $\mathrm{DSR}_\alpha$ & $S_{\mathrm{reg}}$ & $\pi_i$ (\%) & OOS Ret\% & OOS SR & OOS $\beta$ \\
+    \midrule
+    \texttt{GPT-6.2 Astra} & OpenAI & 4h & $0.9923$ & $78$ & $1.212$ & $-0.009$ & $0.785$ & $0.667$ & $67.92$ & $+15.05$ & $+1.302$ & $-0.051$ \\
+    \texttt{Gemini 4 Neon} & Google & 4h & $0.9887$ & $200$ & $2.080$ & $+0.178$ & $0.485$ & $0.300$ & $5.24$ & $+23.93$ & $+1.038$ & $+0.126$ \\
+    \texttt{GPT-6.3 Astra} & OpenAI & 4h & $0.9996$ & $160$ & $1.770$ & $+0.032$ & $0.030$ & $0.419$ & $0.04$ & $+9.98$ & $+0.822$ & $+0.046$ \\
+    \texttt{GPT-6.1 Sol} & OpenAI & 4h & $0.9985$ & $120$ & $0.488$ & $+0.063$ & $0.012$ & $0.664$ & $0.02$ & $+15.06$ & $+0.549$ & $-0.127$ \\
+    \texttt{Claude Fable 5.2} & Anthropic & 1h & $0.9978$ & $150$ & $1.945$ & $+0.042$ & $0.714$ & $0.400$ & $20.24$ & $+3.31$ & $+0.211$ & $-0.015$ \\
+    \texttt{GPT-6.2 Sol} & OpenAI & 1d & $0.9957$ & $154$ & $0.884$ & $+0.060$ & $0.006$ & $0.607$ & $0.00$ & $-0.72$ & $+0.008$ & $-0.046$ \\
+    \texttt{GPT-6 Luna} & OpenAI & 4h & $0.9995$ & $100$ & $2.367$ & $+0.209$ & $0.143$ & $0.339$ & $0.58$ & $-2.18$ & $-0.009$ & $+0.204$ \\
+    \texttt{Gemini 4 Carbon} & Google & 4h & $0.9806$ & $300$ & $2.221$ & $+0.185$ & $0.301$ & $0.466$ & $4.89$ & $-11.80$ & $-0.257$ & $+0.138$ \\
+    \texttt{GPT-6.1 Terra} & OpenAI & 1d & $0.9959$ & $40$ & $1.690$ & $+0.220$ & $0.001$ & $0.202$ & $0.00$ & $-21.32$ & $-0.296$ & $+0.061$ \\
+    \texttt{Claude Opus 5.5} & Anthropic & 4h & $0.9988$ & $300$ & $2.156$ & $+0.198$ & $0.144$ & $0.199$ & $0.20$ & $-16.12$ & $-0.563$ & $+0.204$ \\
+    \texttt{Gemini 4 Argon} & Google & 4h & $0.9995$ & $60$ & $1.485$ & $+0.176$ & $0.171$ & $0.337$ & $0.82$ & $-12.40$ & $-0.593$ & $+0.138$ \\
+    \texttt{GPT-6 Sol} & OpenAI & 4h & $0.9826$ & $40$ & $2.088$ & $+0.197$ & $0.000$ & $0.090$ & $0.00$ & $-16.52$ & $-0.614$ & $+0.208$ \\
+    \texttt{Claude Haiku 5.5} & Anthropic & 1d & $0.9994$ & $200$ & $2.234$ & $+0.337$ & $0.000$ & $0.191$ & $0.00$ & $-25.74$ & $-0.932$ & $+0.282$ \\
+    \texttt{Gemini 4 Hydrogen} & Google & 1d & $0.9904$ & $400$ & $2.437$ & $+0.265$ & $0.002$ & $0.213$ & $0.00$ & $-26.51$ & $-0.955$ & $+0.241$ \\
+    \texttt{Claude Sonnet 5.5} & Anthropic & 4h & $0.9986$ & $400$ & $2.797$ & $+0.277$ & $0.003$ & $0.203$ & $0.00$ & $-32.23$ & $-1.213$ & $+0.244$ \\
+    \texttt{Claude Fable 5.1} & Anthropic & 4h & $0.7722$ & $400$ & $1.728$ & $+0.080$ & $0.104$ & $0.119$ & $0.04$ & $-29.68$ & $-1.388$ & $+0.030$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}
+
+\section{Sub-Regimes and One-Point Sensitivity}
+\label{app:sensitivity}
+
+\cref{tab:subregimes} decomposes primary official EP013 OOS performance across four chronological regimes, and \cref{tab:onepoint} summarizes all 10 one-point assumption perturbation checks on \texttt{RAMA\_Full}.
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{EP013 held-out sub-regime decomposition (Return\% / Sharpe).} \texttt{RAMA\_Full} is the only baseline positive in R2 Crash.}
+  \label{tab:subregimes}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Method & R1 Rally & R2 Crash & R3 Recov. & R4 Drop \\
+    & ($+33.4\%$) & ($-51.8\%$) & ($+37.4\%$) & ($-36.7\%$) \\
+    \midrule
+    \texttt{1/N} & $+3.11 / +1.03$ & $-7.46 / -1.74$ & $+5.22 / +1.09$ & $-8.45 / -4.98$ \\
+    \texttt{HRP} & $+2.12 / +1.14$ & $-3.22 / -1.05$ & $+6.24 / +1.78$ & $-4.22 / -4.01$ \\
+    \texttt{MinVar} & $+2.19 / +1.62$ & $-1.32 / -0.46$ & $+6.19 / +2.05$ & $-1.08 / -1.34$ \\
+    \texttt{RAMA} & $+3.05 / +1.34$ & $\mathbf{+0.42 / +0.14}$ & $\mathbf{+6.93} / +1.97$ & $-1.43 / -1.39$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{One-point assumption sensitivity of \texttt{RAMA\_Full} on official EP013 OOS.} Every perturbation stays tightly in Sharpe $[0.696, 0.838]$.}
+  \label{tab:onepoint}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Perturbation (vs.\ Default) & Return (\%) & Sharpe & MDD (\%) \\
+    \midrule
+    Default ($d_{\mathrm{div}}=2,\lambda_\beta=0.5,W_\beta=180,14\text{d},K_i$) & $+9.07$ & $+0.792$ & $5.76$ \\
+    \midrule
+    Divergence scale $d_{\mathrm{div}}=1.0$ & $+9.57$ & $+0.838$ & $5.58$ \\
+    Divergence scale $d_{\mathrm{div}}=4.0$ & $+7.85$ & $+0.696$ & $5.77$ \\
+    Beta shrink $\lambda_\beta=0.0$ (pure dev $\hat{\beta}$) & $+9.37$ & $+0.794$ & $5.83$ \\
+    Beta shrink $\lambda_\beta=1.0$ (pure rolling $\hat{\beta}$) & $+8.23$ & $+0.778$ & $5.70$ \\
+    Trailing beta window $W_\beta=90$\,d & $+8.82$ & $+0.774$ & $5.42$ \\
+    Trailing beta window $W_\beta=365$\,d & $+9.33$ & $+0.836$ & $5.57$ \\
+    Rebalance cadence $7$\,d & $+9.19$ & $+0.803$ & $5.64$ \\
+    Rebalance cadence $30$\,d & $+9.16$ & $+0.799$ & $5.72$ \\
+    Trial count fixed $K=100$ & $+8.11$ & $+0.726$ & $5.47$ \\
+    Effective trial count $K_{\mathrm{eff}}=\sqrt{K_i}$ & $+6.75$ & $+0.721$ & $5.29$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

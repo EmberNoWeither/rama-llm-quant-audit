@@ -1,0 +1,1 @@
+You have finished reading the files. Please now emit the complete structured review directly without making any further tool calls: 7 dimension scores, weighted overall score, specific CRITICAL/IMPORTANT flaws with method-level fixes, Simplification Opportunities, Methodological/Leakage Risks, Drift Warning, Novelty Check Verdict, and Proposal Verdict (READY / REVISE / RETHINK).

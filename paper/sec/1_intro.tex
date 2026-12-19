@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+
+Frontier large language models (LLMs) have progressed from financial commentary to autonomous strategy engineering: coding agents now write indicator pipelines, run multi-epoch hyperparameter optimization, and emit executable backtests under strict causal guards~\cite{wang2023alphagpt,li2025rdagent,backtestbench2026}. Yet rigorous live-window evaluations show a stark gap between validation backtest polish and realized performance~\cite{li2025finsaber,chen2025stockbench}.
+
+The open-source \textbf{EP013} benchmark~\cite{ep013benchmark2026} offers a clean natural experiment: 16 frontier LLM agents from OpenAI, Anthropic, and Google independently authored and tuned Freqtrade perpetual-futures strategies over a shared 4.5-year development window ($\text{2021-01}$ to $\text{2025-06}$) under uniform $1\times$ isolated leverage, $6$\,bps taker fees, and look-ahead guards, then froze their code prior to a 17-month held-out window ($\text{2025-07}$ to $\text{2026-12}$) in which the 20-coin market fell $-43.99\%$. Eleven of 16 agents lost money out-of-sample (10 with negative Sharpe; upper-median agent $-11.38\%$, Sharpe $-0.257$), and the top validation backtest (\texttt{Claude Sonnet 5.5}, validation Sharpe $2.797$) suffered the worst held-out collapse ($-32.23\%$ individual return, Sharpe $-1.213$, MDD $42.61\%$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig1_framework.pdf}
+  \caption{\textbf{Overview of the RAMA pipeline.} From 16 frozen LLM strategies audited strictly before $T_0=\text{2025-07-01}$, Stage~1 scores each agent independently on market-residualized Deflated Sharpe ($\mathrm{DSR}_\alpha$) and purged multi-block regime stability ($S_{\mathrm{reg}}$). Stage~2 embeds the prior $\pi$ into a causal Ledoit--Wolf, soft-beta-averse convex program with Hessian-matched KL anchoring (Propositions~\ref{prop:l2_vs_kl}--\ref{prop:full_rama}), suppressing cap-overflow weight leakage into failed agents across EP013 and 40 disjoint unseen perpetual contracts.}
+  \label{fig:framework}
+\end{figure*}
+
+Why do classical selection remedies disappoint on LLM strategy pools? Single-window Deflated Sharpe Ratio (DSR)~\cite{bailey2014dsr} penalizes trial count on raw returns but misses directional market beta accumulated during bull validation windows; equal-weight $1/N$ ensembling~\cite{demiguel2009naive} assumes vendor diversity yet suffers from severe cross-LLM crowding; and standard Euclidean ($L_2$) shrinkage toward an informative prior leaks cap overflow across failed strategies under institutional weight limits ($w_{\max}=0.25$).
+
+We address these failures strictly ex-ante via \textbf{RAMA} (Regime-Audited Meta-Allocation; \cref{fig:framework}), evaluated across 60 Binance USDT-M perpetual contracts (EP013's 20 coins plus 40 disjoint unseen contracts):
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Dual-Period Replay \& Failure-Triad Forensics (\cref{sec:forensics}).} Our pure-Python replay passes all dual-period fidelity gates against official Freqtrade outputs (OOS median $r=0.9969$, Sharpe $\rho=0.9824$; train $\rho=0.9206$) and isolates validation-minus-train overfitting spikes ($\rho=-0.644$), persistent ex-ante market beta ($\rho_{\mathrm{dev,oos}}=+0.870$, $\rho_{\mathrm{OOS}}=-0.679$), and cross-vendor crowding ($N_{\mathrm{eff}}=4.94/16$).
+  \item \textbf{Ex-Ante Residual Audit \& Support-Preserving KL Allocator (\cref{sec:method}).} Stage~1 scores each strategy independently on pre-$T_0$ beta-neutralized residuals ($\mathrm{DSR}_\alpha\cdot S_{\mathrm{reg}}$, $\rho=+0.618$). Stage~2 replaces Euclidean $L_2$ anchoring with Hessian-matched KL divergence in a scale-unified, soft-beta-averse Ledoit--Wolf convex program. Propositions~\ref{prop:l2_vs_kl}--\ref{prop:full_rama} prove why $L_2$ leaks cap overflow additively ($41.5\%$ initial leakage) while KL preserves vanishing support ($17.5\%$ initial leakage, lifting Sharpe $+0.578\to+0.792$).
+  \item \textbf{Multi-Universe Validation \& Candid Ablation Dissection (\cref{sec:experiments}).} Directly on official EP013 OOS curves, RAMA ranks first among seven standard baselines ($+9.07\%$, Sharpe $+0.792$, Calmar $+1.096$, Ledoit--Wolf $p_{2\mathrm{s}}\le 0.037$ vs.\ validation selectors, $1/N$, and Online Hedge) and transfers cleanly to 40 unseen contracts. We also transparently report boundary findings: an internal beta-penalized MinVar variant (\texttt{Abl\_NoAudit}) wins benign-regime Sharpe via lower volatility, uncapped priors win raw Sharpe at $67.9\%$ single-agent concentration, and net edge breaks even near $17.0$\,bps fees.
+\end{itemize}

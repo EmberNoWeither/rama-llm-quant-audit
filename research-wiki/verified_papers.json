@@ -1,0 +1,178 @@
+{
+  "verdict": "PASS",
+  "hallucination_rate": 0.0,
+  "pending_rate": 0.0,
+  "warnings": [],
+  "papers": [
+    {
+      "id": "bailey2014dsr",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.3905/jpm.2014.40.5.094"
+      }
+    },
+    {
+      "id": "bailey2017pbo",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.21314/jcf.2016.322"
+      }
+    },
+    {
+      "id": "lopezdeprado2016hrp",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.3905/jpm.2016.42.4.059"
+      }
+    },
+    {
+      "id": "demiguel2009naive",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.1093/rfs/hhm075"
+      }
+    },
+    {
+      "id": "hansen2005spa",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.1198/073500105000000063"
+      }
+    },
+    {
+      "id": "white2000reality",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.1111/1468-0262.00152"
+      }
+    },
+    {
+      "id": "harvey2016cross",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.1093/rfs/hhv059"
+      }
+    },
+    {
+      "id": "ledoit2004honey",
+      "status": "verified",
+      "method": "crossref",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "doi": "10.3905/jpm.2004.110"
+      }
+    },
+    {
+      "id": "li2025rdagent",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2505.15155"
+      }
+    },
+    {
+      "id": "li2025finsaber",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2505.07078"
+      }
+    },
+    {
+      "id": "xiao2024tradingagents",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2412.20138"
+      }
+    },
+    {
+      "id": "wang2023alphagpt",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2308.00016"
+      }
+    },
+    {
+      "id": "chen2025stockbench",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2510.02209"
+      }
+    },
+    {
+      "id": "xiong2025quantagent",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2509.09995"
+      }
+    },
+    {
+      "id": "yu2024fincon",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2407.06567"
+      }
+    },
+    {
+      "id": "yu2023finmem",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2311.13743"
+      }
+    },
+    {
+      "id": "backtestbench2026",
+      "status": "verified",
+      "method": "arxiv",
+      "confidence": "high",
+      "reason": null,
+      "identifiers": {
+        "arxiv_id": "2605.17937"
+      }
+    }
+  ]
+}

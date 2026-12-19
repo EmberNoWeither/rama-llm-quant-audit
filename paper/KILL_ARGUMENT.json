@@ -1,0 +1,26 @@
+{
+  "audit_skill": "kill-argument",
+  "verdict": "WARN",
+  "reason_code": "ABLATION_INVERSION_CONTAINED",
+  "summary": "The strongest kill argument is the paper's own ablation inversion: no-audit MinVar+soft-beta beats RAMA_Full on Sharpe (0.880 vs 0.792) and places 53% weight in audited-out losers, showing the audit is not the source of risk-adjusted performance and that leakage is not the failure mechanism, while KL only recovers MinVar parity (p=0.937) and the absolute Sharpe is indistinguishable from zero (SPA p=0.322). This materially undercuts the novelty/mechanism claims and the 'crash protection' framing (MDD is worse on unseen_b), but it is transparently disclosed and bounded, the forensic triad/replay contributions survive, and Prop 1 is correct (though Prop 2's bound is numerically vacuous), so the paper is repositionable rather than disqualified.",
+  "audited_input_hashes": {
+    "sec/0_abstract.tex": "sha256:2844d9a6fba14702bbf17cb2ef9326f833ebe7f3593b25dbcfe7a63ec7b36bb2",
+    "sec/1_intro.tex": "sha256:a9f8cf360b7e58711b5fe002a54682a261973d482dc0dbbdbf7fcc2005c96b66",
+    "sec/2_related.tex": "sha256:b1ac13d21afda8e7e603207a98a6b386d13ba9eb0196a5d30051d6fc862965ff",
+    "sec/3_forensics.tex": "sha256:40e3297563ec32405ff3a56586bbcff2cea043f475d2e507d3e41e858cd8b68b",
+    "sec/4_method.tex": "sha256:fb792f805f2e94a8ba9b76aff4c8d6340759853f5274a8c215b2f3111409ee0e",
+    "sec/5_experiments.tex": "sha256:8a6ae0209d45676ba4f9bae7a5852dd3dddef808b6846022f5c8371964f90eb0",
+    "sec/6_conclusion.tex": "sha256:11d3636d1aa71eae1e29d6be426be767493e5319e18cba12775311b98c7bfee7",
+    "sec/X_suppl.tex": "sha256:18f6509eef402dc3829fbb34a483a254c0cabcf4174e4b7e3f7b1006d86d1ec4"
+  },
+  "trace_path": "../.aris/traces/kill-argument/2026-12-19_run02/",
+  "thread_id": "c793701c-461a-4dd2-ba65-ca69598757cc",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_family": "anthropic",
+  "reviewer_reasoning": "medium",
+  "executor_model": "gemini-3.1-pro",
+  "executor_family": "google",
+  "review_independence": "cross-family",
+  "acceptance_status": "accepted",
+  "generated_at": "2026-12-19T06:24:28Z"
+}

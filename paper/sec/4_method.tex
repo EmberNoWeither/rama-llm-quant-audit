@@ -1,0 +1,84 @@
+\section{The RAMA Framework}
+\label{sec:method}
+
+Let $\{r_{i,t}\}_{i=1}^M$ be daily net returns of $M$ frozen strategies and $r_{m,t}$ the equal-weighted market return. RAMA runs in two causal stages: Stage~1 computes a pool-independent audit prior $\pi\in\Delta^{M-1}$ strictly on $\mathcal{D}=\{t<T_0\}$; Stage~2 updates weights $w_t$ every 14 days for $t\ge T_0$ using only returns strictly before $t$.
+
+\subsection{Stage 1: Pool-Independent Ex-Ante Audit}
+\label{sec:stage1}
+We first remove development-period directional beta via OLS over $\mathcal{D}$:
+\begin{equation}
+  \hat{\beta}_{i,\mathrm{dev}} = \frac{\widehat{\mathrm{Cov}}_{\mathcal{D}}(r_i, r_m)}{\widehat{\mathrm{Var}}_{\mathcal{D}}(r_m)},
+  \qquad
+  \tilde{r}_{i,t} = r_{i,t} - \hat{\beta}_{i,\mathrm{dev}}\, r_{m,t}.
+  \label{eq:residual}
+\end{equation}
+Each strategy is then scored independently on $\{\tilde{r}_{i,t}\}_{t\in\mathcal{D}}$ via two $[0,1]$ pillars (all replay matrices contain zero missing entries; the defensive \texttt{fillna(0)} guard in code is never triggered):
+
+\paragraph{Pillar 1: Beta-Residualized Deflated Sharpe ($\mathrm{DSR}_\alpha$).}
+Let $\widehat{\mathrm{SR}}_{\alpha,i}=\bar{\tilde{r}}_i/s_{\tilde{r},i}$ be the non-annualized daily Sharpe of $\tilde{r}_i$ over $T_i=|\mathcal{D}|$ days with sample skewness $\hat{\gamma}_{3,i}$ and raw Pearson kurtosis $\hat{\gamma}_{4,i}$ (Gaussian $=3$). Given verified Optuna trial budget $K_i$ and daily cross-trial Sharpe dispersion $\hat{\sigma}_{\mathrm{trials},i}$, the null maximum hurdle~\cite{bailey2014dsr} is
+\begin{equation}
+  \widehat{\mathrm{SR}}_{0,i} = \hat{\sigma}_{\mathrm{trials},i}\Big[(1-\gamma_E)\,\Phi^{-1}\!\Big(1-\tfrac{1}{K_i}\Big) + \gamma_E\,\Phi^{-1}\!\Big(1-\tfrac{1}{K_i e}\Big)\Big],
+  \label{eq:sr0}
+\end{equation}
+with Euler--Mascheroni constant $\gamma_E\approx 0.5772$, yielding
+\begin{equation}
+  \mathrm{DSR}_{\alpha,i} = \Phi\!\left(\frac{(\widehat{\mathrm{SR}}_{\alpha,i} - \widehat{\mathrm{SR}}_{0,i})\sqrt{T_i - 1}}{\sqrt{1 - \hat{\gamma}_{3,i}\widehat{\mathrm{SR}}_{\alpha,i} + \frac{\hat{\gamma}_{4,i}-1}{4}\widehat{\mathrm{SR}}_{\alpha,i}^2}}\right) \in (0,1).
+  \label{eq:dsr_alpha}
+\end{equation}
+Beta residualization lifts DSR rank correlation with OOS Sharpe from $+0.144$ to $+0.571$ ($p_{\mathrm{vperm}}=0.0112$; \cref{tab:forensics}).
+
+\paragraph{Pillar 2: Purged Multi-Block Regime Stability ($S_{\mathrm{reg}}$).}
+We split $\mathcal{D}$ into $B=9$ chronological blocks (3-day interior boundary purge), compute the positive-Sharpe block fraction $p_{\mathrm{pos},i}=\frac{1}{B}\sum_{b=1}^B \mathbb{I}[\widehat{\mathrm{SR}}_{\alpha,i}^{(b)}>0]$, and apply a symmetric train-validation divergence guard:
+\begin{equation}
+  S_{\mathrm{reg},i} = p_{\mathrm{pos},i}\cdot\exp\!\left(-\frac{|\widehat{\mathrm{SR}}_{\alpha,i}^{\mathrm{val}} - \widehat{\mathrm{SR}}_{\alpha,i}^{\mathrm{train}}|}{d_{\mathrm{div}}}\right) \in [0,1],
+  \label{eq:sreg}
+\end{equation}
+with default $d_{\mathrm{div}}=2.0$ (annualized Sharpe units).
+
+\paragraph{Multiplicative Prior.}
+Requiring both statistical significance and regime persistence gives $a_i=\mathrm{DSR}_{\alpha,i}\cdot S_{\mathrm{reg},i}$ and normalized prior $\pi_i \propto (a_i + 10^{-6})^\tau$ ($\tau=2.0$). For KL stability, $\pi$ is floored at $10^{-5}$ and renormalized to $\pi_{\mathrm{safe}}$.
+
+\subsection{Stage 2: Scale-Unified KL-RAMA Allocator}
+\label{sec:stage2}
+On each bi-weekly rebalance date $t\ge T_0$, strictly from $<t$ data, we estimate the trailing 365-day annualized Ledoit--Wolf covariance $\hat{\Sigma}_t\in\mathbb{S}_{++}^M$~\cite{ledoit2004honey} ($\bar{\sigma}_t^2=\frac{1}{M}\tr(\hat{\Sigma}_t)$), trailing 180-day annualized market variance $\hat{\sigma}_{m,t}^2$, and shrunk beta $\hat{\beta}_t=\lambda_\beta\hat{\beta}_{t,\mathrm{roll}}+(1-\lambda_\beta)\hat{\beta}_{\mathrm{dev}}$ ($\lambda_\beta=0.5$). Over the capped simplex $\mathcal{W}=\{w\in\Delta^{M-1}:w_i\le w_{\max}\}$ ($w_{\max}=0.25$), we solve the strictly convex program (Clarabel conic solver; $c_{\mathrm{turn}}=0$ at $t=T_0$ to remove warm-start bias):
+\begin{equation}
+\begin{aligned}
+  w_t^* = \argmin_{w \in \mathcal{W}}\;&
+  \tfrac{1}{2} w^\top \hat{\Sigma}_t w
+  + \tfrac{1}{2} \kappa_\beta \hat{\sigma}_{m,t}^2 (\hat{\beta}_t^\top w)^2 \\
+  &+ \tfrac{\eta}{M}\bar{\sigma}_t^2 D_{\mathrm{KL}}(w \,\|\, \pi_{\mathrm{safe}})
+  + c_{\mathrm{turn}}\|w - w_{t-1}\|_1,
+\end{aligned}
+\label{eq:rama_opt}
+\end{equation}
+where $D_{\mathrm{KL}}(w\|\pi_{\mathrm{safe}})=\sum_{i=1}^M w_i\log(w_i/\pi_{\mathrm{safe},i})$ and pre-specified defaults $(\kappa_\beta,\eta,c_{\mathrm{turn}})=(2.0,1.0,0.002)$. Every risk and prior term scales uniformly with annualized variance.
+
+\subsection{Geometry: $L_2$ Leakage vs.\ KL Support Preservation}
+\label{sec:geometry}
+When an informative audit concentrates mass above the institutional cap (on EP013, $\max_i\pi_i=0.6792 > w_{\max}=0.25$), Euclidean anchoring $\frac{1}{2}\eta\bar{\sigma}_t^2\|w-\pi\|_2^2$ and relative-entropy anchoring diverge sharply. Complete KKT proofs of both propositions appear in Supplementary Appendix~A.
+
+\begin{proposition}[Capped-Simplex Projection: $L_2$ vs.\ KL]
+\label{prop:l2_vs_kl}
+Let $M\ge 2$, $w_{\max}\in(1/M,1)$, and $\pi\in\Delta^{M-1}$ satisfy $\pi_i>0\;\forall i$ and $\max_i\pi_i>w_{\max}$. Set $C_0:=\{i:\pi_i>w_{\max}\}$, $\Delta_{\mathrm{ex}}:=\sum_{i\in C_0}(\pi_i-w_{\max})>0$, $K_{\max}:=\lceil 1/w_{\max}\rceil-1$, and order statistics $\pi_{(1)}\ge\dots\ge\pi_{(M)}>0$.
+\begin{enumerate}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{($L_2$ additive leakage.)} $w^{L_2}=\argmin_{w\in\mathcal{W}}\frac{1}{2}\|w-\pi\|_2^2$ satisfies $w_i^{L_2}=\min(w_{\max},\pi_i+\nu^*)$ with $\nu^*\ge\frac{\Delta_{\mathrm{ex}}}{M-|C_0|}>0$. Every uncapped agent $j$ ($\pi_j+\nu^*<w_{\max}$) gets $w_j^{L_2}\ge\frac{\Delta_{\mathrm{ex}}}{M-|C_0|}$, bounded away from zero even as $\pi_j\to 0^+$.
+  \item \textbf{(KL support preservation.)} $w^{\mathrm{KL}}=\argmin_{w\in\mathcal{W}}D_{\mathrm{KL}}(w\|\pi)$ satisfies $w_i^{\mathrm{KL}}=\min(w_{\max},\gamma^*\pi_i)$ with $1<\gamma^*<w_{\max}/\pi_{(K_{\max}+1)}$, so $w_j^{\mathrm{KL}}<\frac{w_{\max}}{\pi_{(K_{\max}+1)}}\pi_j\to 0$ as $\pi_j\to 0^+$.
+\end{enumerate}
+\end{proposition}
+
+On EP013 ($M=16$, $|C_0|=1$, $\Delta_{\mathrm{ex}}=0.4292$), \cref{prop:l2_vs_kl} forces an additive $L_2$ floor $\nu^*\ge 2.86\%$ onto every uncapped loser---at least $34.3\%$ forced leakage across the 12 low-audit agents ($\pi_j<0.01$). Next, we verify that the $1/M$ factor matches $L_2$ curvature at the uniform center and preserves linear-in-$\pi_j$ tail suppression inside the full program~\cref{eq:rama_opt}.
+
+\begin{proposition}[Hessian Matching and Full-Program Tail Bound]
+\label{prop:full_rama}
+Under $M\ge 2$, $w_{\max}\in(1/M,1)$, $\eta>0$, $\bar{\sigma}_t^2>0$, $\hat{\Sigma}_t\succeq 0$, $\kappa_\beta,c_{\mathrm{turn}}\ge 0$, and $\pi_{\mathrm{safe}}\in\Delta^{M-1}$ ($\pi_{\mathrm{safe},i}>0\;\forall i$), let $\Phi_{\mathrm{KL}}(w):=\frac{\eta}{M}\bar{\sigma}_t^2 D_{\mathrm{KL}}(w\|\pi_{\mathrm{safe}})$ and $\Phi_{L_2}(w):=\frac{1}{2}\eta\bar{\sigma}_t^2\|w-\pi_{\mathrm{safe}}\|_2^2$.
+\begin{enumerate}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{(Local Hessian match.)} At $u=\frac{1}{M}\mathbf{1}$, $\nabla^2\Phi_{\mathrm{KL}}(u)=\eta\bar{\sigma}_t^2 I_M=\nabla^2\Phi_{L_2}(u)$, while $\partial^2_{w_j}\Phi_{\mathrm{KL}}(w)=\frac{\eta\bar{\sigma}_t^2}{M w_j}\to+\infty$ as $w_j\to 0^+$.
+  \item \textbf{(Risk-coupled tail bound.)} Let $w_t^*$ uniquely solve~\cref{eq:rama_opt}, $G_t:=\max_{a,b}|\hat{\Sigma}_{t,ab}|+\kappa_\beta\hat{\sigma}_{m,t}^2\|\hat{\beta}_t\|_\infty^2$, $B_t:=\frac{2M(G_t+c_{\mathrm{turn}})}{\eta\bar{\sigma}_t^2}$, and $K_{\max}:=\lceil 1/w_{\max}\rceil-1$. Then for every $j\in\{1,\dots,M\}$,
+  \begin{equation}
+    w_{t,j}^* \le \frac{e^{B_t}}{\pi_{\mathrm{safe},(K_{\max}+1)}}\,\pi_{\mathrm{safe},j}.
+    \label{eq:tail_bound}
+  \end{equation}
+\end{enumerate}
+\end{proposition}

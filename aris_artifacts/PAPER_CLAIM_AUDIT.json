@@ -1,0 +1,33 @@
+{
+  "audit_skill": "paper-claim-audit",
+  "verdict": "PASS",
+  "reason_code": "ALL_CLAIMS_VERIFIED",
+  "summary": "All numerical claims in the Abstract, Sections 1/3/4/5/6, Tables 1-7 and captions were traced to raw results/ JSON/CSV (b0-b5, nested CV, b1 strategy table) with only one immaterial rounding nit (+23.7% vs exact +23.64% for the unseen_a_20 return uplift) and one presentation nit (Table 4 bold ignores uncapped Audit_Prior_Only's lower leakage), both noted above. Every comparator/ranking claim was checked against exact values, including the 'capped' qualifier on unseen_b_20, and all key nuances (Abl_NoAudit, Audit_Prior_Only, Oracle_Best_Single, p_vperm=0.1120, SPA=1.1159/0.3221, grid [0.5525,0.9304], one-point [0.6956,0.8377], walk-forward code-overlap caveat) are accurately stated. Spot-checked raw files match the bundle verbatim; no fabricated or contradicted values found.",
+  "audited_input_hashes": {
+    "sec/0_abstract.tex": "sha256:2844d9a6fba14702bbf17cb2ef9326f833ebe7f3593b25dbcfe7a63ec7b36bb2",
+    "sec/1_intro.tex": "sha256:a9f8cf360b7e58711b5fe002a54682a261973d482dc0dbbdbf7fcc2005c96b66",
+    "sec/3_forensics.tex": "sha256:40e3297563ec32405ff3a56586bbcff2cea043f475d2e507d3e41e858cd8b68b",
+    "sec/4_method.tex": "sha256:fb792f805f2e94a8ba9b76aff4c8d6340759853f5274a8c215b2f3111409ee0e",
+    "sec/5_experiments.tex": "sha256:8a6ae0209d45676ba4f9bae7a5852dd3dddef808b6846022f5c8371964f90eb0",
+    "sec/6_conclusion.tex": "sha256:11d3636d1aa71eae1e29d6be426be767493e5319e18cba12775311b98c7bfee7",
+    "sec/X_suppl.tex": "sha256:18f6509eef402dc3829fbb34a483a254c0cabcf4174e4b7e3f7b1006d86d1ec4",
+    "../results/b0_fidelity_and_dsr_calibration.json": "sha256:688cde75d5edf11217983d46b4eb8c26dc85874a8a6675b4f0ede75a7f98787d",
+    "../results/b1_forensics_audit.json": "sha256:da9e7e41bc6753464e792a9153d78df09b6c4409dc8b443485cc3422cf27fbff",
+    "../results/b1_strategy_audit_table.csv": "sha256:cd937cba9eda67c34dcd32f796b6bd741b745d5adc4a1e9bec74c18dd75ff19e",
+    "../results/b2_primary_oos.json": "sha256:a4bcfe1e0cfbdadf970b52cb67a48b9ae653977480ea79093ba6fc7a6d6ddded",
+    "../results/b3_unseen_universes.json": "sha256:886114460a2df23ee64d6a888cf4e81bb06ca345fd80465aef46b998f890dfd1",
+    "../results/b4_cost_stress.json": "sha256:1fee0f1c8bd2678be970a2014ad893a72d3909d9e4b1634947ab2874f6e1b172",
+    "../results/b5_ablations_and_sensitivity.json": "sha256:905aa95080ad88b89bbc83a46fdac45d45cb4e69308cdba933af990d3d13ef70",
+    "../results/nested_dev_cv.json": "sha256:ccdcfeb6ca4cc11ca9384f5155e68b410494db1b25fa89bf708b5d204a515c0e"
+  },
+  "trace_path": "../.aris/traces/paper-claim-audit/2026-12-19_run05/",
+  "thread_id": "bbbd161d-dd07-4ef0-84ee-580f5efe07dd",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_family": "anthropic",
+  "reviewer_reasoning": "medium",
+  "executor_model": "gemini-3.1-pro",
+  "executor_family": "google",
+  "review_independence": "cross-family",
+  "acceptance_status": "accepted",
+  "generated_at": "2026-12-19T06:25:49Z"
+}

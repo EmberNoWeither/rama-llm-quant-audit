@@ -1,0 +1,313 @@
+{
+  "oos_fidelity_vs_official_freqtrade": {
+    "n_common_days": 518,
+    "mean_daily_ret_corr": 0.9806,
+    "median_daily_ret_corr": 0.9969,
+    "cross_model_sharpe_spearman": 0.9824,
+    "cross_model_sharpe_p": 0.0,
+    "cross_model_return_spearman": 0.9735,
+    "cross_model_return_p": 0.0,
+    "per_strategy": {
+      "gemini_4_neon": {
+        "daily_ret_corr": 0.9887,
+        "sim_sharpe": 0.6959,
+        "official_sharpe": 1.045,
+        "sim_tot_pct": 15.47,
+        "official_tot_pct": 24.01
+      },
+      "gpt_6_1_sol": {
+        "daily_ret_corr": 0.9985,
+        "sim_sharpe": 0.5936,
+        "official_sharpe": 0.5507,
+        "sim_tot_pct": 18.04,
+        "official_tot_pct": 15.33
+      },
+      "gpt_6_2_astra": {
+        "daily_ret_corr": 0.9923,
+        "sim_sharpe": 1.3397,
+        "official_sharpe": 1.2973,
+        "sim_tot_pct": 19.31,
+        "official_tot_pct": 14.92
+      },
+      "gpt_6_3_astra": {
+        "daily_ret_corr": 0.9996,
+        "sim_sharpe": 0.8291,
+        "official_sharpe": 0.8228,
+        "sim_tot_pct": 10.17,
+        "official_tot_pct": 10.03
+      },
+      "claude_fable_5_2": {
+        "daily_ret_corr": 0.9978,
+        "sim_sharpe": 0.2397,
+        "official_sharpe": 0.2093,
+        "sim_tot_pct": 2.84,
+        "official_tot_pct": 2.37
+      },
+      "gpt_6_2_sol": {
+        "daily_ret_corr": 0.9957,
+        "sim_sharpe": -0.0042,
+        "official_sharpe": 0.0066,
+        "sim_tot_pct": -0.94,
+        "official_tot_pct": -0.75
+      },
+      "gpt_6_luna": {
+        "daily_ret_corr": 0.9995,
+        "sim_sharpe": -0.0031,
+        "official_sharpe": -0.0033,
+        "sim_tot_pct": -2.01,
+        "official_tot_pct": -1.98
+      },
+      "gemini_4_carbon": {
+        "daily_ret_corr": 0.9806,
+        "sim_sharpe": -0.2839,
+        "official_sharpe": -0.2564,
+        "sim_tot_pct": -11.93,
+        "official_tot_pct": -11.37
+      },
+      "gemini_4_argon": {
+        "daily_ret_corr": 0.9995,
+        "sim_sharpe": -0.576,
+        "official_sharpe": -0.5903,
+        "sim_tot_pct": -12.05,
+        "official_tot_pct": -12.2
+      },
+      "claude_opus_5_5": {
+        "daily_ret_corr": 0.9988,
+        "sim_sharpe": -0.5767,
+        "official_sharpe": -0.5585,
+        "sim_tot_pct": -16.49,
+        "official_tot_pct": -15.88
+      },
+      "gpt_6_sol": {
+        "daily_ret_corr": 0.9826,
+        "sim_sharpe": -0.8107,
+        "official_sharpe": -0.61,
+        "sim_tot_pct": -19.93,
+        "official_tot_pct": -15.79
+      },
+      "gpt_6_1_terra": {
+        "daily_ret_corr": 0.9959,
+        "sim_sharpe": -0.3247,
+        "official_sharpe": -0.293,
+        "sim_tot_pct": -23.2,
+        "official_tot_pct": -21.18
+      },
+      "claude_haiku_5_5": {
+        "daily_ret_corr": 0.9994,
+        "sim_sharpe": -0.9574,
+        "official_sharpe": -0.9151,
+        "sim_tot_pct": -26.13,
+        "official_tot_pct": -25.35
+      },
+      "gemini_4_hydrogen": {
+        "daily_ret_corr": 0.9904,
+        "sim_sharpe": -0.7646,
+        "official_sharpe": -0.9528,
+        "sim_tot_pct": -22.73,
+        "official_tot_pct": -26.46
+      },
+      "claude_fable_5_1": {
+        "daily_ret_corr": 0.7722,
+        "sim_sharpe": -1.6844,
+        "official_sharpe": -1.3838,
+        "sim_tot_pct": -31.99,
+        "official_tot_pct": -29.75
+      },
+      "claude_sonnet_5_5": {
+        "daily_ret_corr": 0.9986,
+        "sim_sharpe": -1.1893,
+        "official_sharpe": -1.2116,
+        "sim_tot_pct": -31.16,
+        "official_tot_pct": -31.53
+      }
+    }
+  },
+  "dev_train_sharpe_spearman": 0.9206,
+  "dev_train_sharpe_p": 4.3204e-07,
+  "dev_valid_sharpe_spearman": 0.4824,
+  "dsr_calibration_spearman": 0.6,
+  "sr0_calibration_spearman": 1.0,
+  "gates": {
+    "median_daily_corr_ge_0.95": true,
+    "oos_sharpe_spearman_ge_0.90": true,
+    "dev_train_spearman_ge_0.90": true
+  },
+  "per_strategy_calibration": [
+    {
+      "slug": "gemini_4_neon",
+      "sim_train_sr": 1.3139,
+      "off_train_sr": 1.057,
+      "sim_val_sr": 2.6853,
+      "off_val_sr": 2.08,
+      "sim_dsr_val_mtm": 0.9492,
+      "off_dsr_ep004": 0.8272,
+      "sim_sr0": 1.1974,
+      "off_sr0": 1.197
+    },
+    {
+      "slug": "gpt_6_1_sol",
+      "sim_train_sr": 0.4643,
+      "off_train_sr": 0.558,
+      "sim_val_sr": 0.4263,
+      "off_val_sr": 0.488,
+      "sim_dsr_val_mtm": 0.1737,
+      "off_dsr_ep004": 0.1774,
+      "sim_sr0": 1.3756,
+      "off_sr0": 1.368
+    },
+    {
+      "slug": "gpt_6_2_astra",
+      "sim_train_sr": 1.0885,
+      "off_train_sr": 0.807,
+      "sim_val_sr": 1.4027,
+      "off_val_sr": 1.212,
+      "sim_dsr_val_mtm": 0.7183,
+      "off_dsr_ep004": 0.651,
+      "sim_sr0": 0.8521,
+      "off_sr0": 0.852
+    },
+    {
+      "slug": "gpt_6_3_astra",
+      "sim_train_sr": 0.5131,
+      "off_train_sr": 0.57,
+      "sim_val_sr": 1.6192,
+      "off_val_sr": 1.77,
+      "sim_dsr_val_mtm": 0.5809,
+      "off_dsr_ep004": 0.6537,
+      "sim_sr0": 1.4301,
+      "off_sr0": 1.43
+    },
+    {
+      "slug": "claude_fable_5_2",
+      "sim_train_sr": 1.0897,
+      "off_train_sr": 0.841,
+      "sim_val_sr": 2.6159,
+      "off_val_sr": 1.945,
+      "sim_dsr_val_mtm": 0.973,
+      "off_dsr_ep004": 0.9046,
+      "sim_sr0": 0.9909,
+      "off_sr0": 0.991
+    },
+    {
+      "slug": "gpt_6_2_sol",
+      "sim_train_sr": 0.8325,
+      "off_train_sr": 0.489,
+      "sim_val_sr": 1.0151,
+      "off_val_sr": 0.884,
+      "sim_dsr_val_mtm": 0.2316,
+      "off_dsr_ep004": 0.1714,
+      "sim_sr0": 1.7534,
+      "off_sr0": 1.753
+    },
+    {
+      "slug": "gpt_6_luna",
+      "sim_train_sr": 1.0463,
+      "off_train_sr": 1.185,
+      "sim_val_sr": 2.2909,
+      "off_val_sr": 2.367,
+      "sim_dsr_val_mtm": 0.8244,
+      "off_dsr_ep004": 0.9357,
+      "sim_sr0": 1.3808,
+      "off_sr0": 1.381
+    },
+    {
+      "slug": "gemini_4_carbon",
+      "sim_train_sr": 1.2957,
+      "off_train_sr": 1.291,
+      "sim_val_sr": 2.2513,
+      "off_val_sr": 2.221,
+      "sim_dsr_val_mtm": 0.8337,
+      "off_dsr_ep004": 0.8959,
+      "sim_sr0": 1.3534,
+      "off_sr0": 1.353
+    },
+    {
+      "slug": "gemini_4_argon",
+      "sim_train_sr": 1.0323,
+      "off_train_sr": 0.624,
+      "sim_val_sr": 1.9103,
+      "off_val_sr": 1.485,
+      "sim_dsr_val_mtm": 0.7752,
+      "off_dsr_ep004": 0.6442,
+      "sim_sr0": 1.193,
+      "off_sr0": 1.193
+    },
+    {
+      "slug": "claude_opus_5_5",
+      "sim_train_sr": 0.7452,
+      "off_train_sr": 0.501,
+      "sim_val_sr": 2.3935,
+      "off_val_sr": 2.156,
+      "sim_dsr_val_mtm": 0.9167,
+      "off_dsr_ep004": 0.9328,
+      "sim_sr0": 1.0927,
+      "off_sr0": 1.093
+    },
+    {
+      "slug": "gpt_6_sol",
+      "sim_train_sr": -0.0429,
+      "off_train_sr": -0.318,
+      "sim_val_sr": 2.5024,
+      "off_val_sr": 2.088,
+      "sim_dsr_val_mtm": 0.8047,
+      "off_dsr_ep004": 0.6661,
+      "sim_sr0": 1.7018,
+      "off_sr0": 1.702
+    },
+    {
+      "slug": "gpt_6_1_terra",
+      "sim_train_sr": -0.1837,
+      "off_train_sr": -1.406,
+      "sim_val_sr": 0.662,
+      "off_val_sr": 1.69,
+      "sim_dsr_val_mtm": 0.3232,
+      "off_dsr_ep004": 0.753,
+      "sim_sr0": 1.1241,
+      "off_sr0": 1.124
+    },
+    {
+      "slug": "claude_haiku_5_5",
+      "sim_train_sr": 0.3923,
+      "off_train_sr": 0.442,
+      "sim_val_sr": 1.25,
+      "off_val_sr": 2.234,
+      "sim_dsr_val_mtm": 0.1469,
+      "off_dsr_ep004": 0.4643,
+      "sim_sr0": 2.3016,
+      "off_sr0": 2.3
+    },
+    {
+      "slug": "gemini_4_hydrogen",
+      "sim_train_sr": 0.9313,
+      "off_train_sr": 0.605,
+      "sim_val_sr": 2.5387,
+      "off_val_sr": 2.437,
+      "sim_dsr_val_mtm": 0.6259,
+      "off_dsr_ep004": 0.6179,
+      "sim_sr0": 2.217,
+      "off_sr0": 2.217
+    },
+    {
+      "slug": "claude_fable_5_1",
+      "sim_train_sr": 0.4923,
+      "off_train_sr": 0.447,
+      "sim_val_sr": 3.5942,
+      "off_val_sr": 1.728,
+      "sim_dsr_val_mtm": 0.9945,
+      "off_dsr_ep004": 0.5654,
+      "sim_sr0": 1.6374,
+      "off_sr0": 1.637
+    },
+    {
+      "slug": "claude_sonnet_5_5",
+      "sim_train_sr": 1.1431,
+      "off_train_sr": 0.627,
+      "sim_val_sr": 2.4531,
+      "off_val_sr": 2.797,
+      "sim_dsr_val_mtm": 0.5958,
+      "off_dsr_ep004": 0.7838,
+      "sim_sr0": 2.2107,
+      "off_sr0": 2.211
+    }
+  ]
+}

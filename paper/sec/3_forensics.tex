@@ -1,0 +1,57 @@
+\section{Overfitting and Crowding Forensics}
+\label{sec:forensics}
+
+\subsection{Benchmark and Dual-Period Replay Fidelity}
+\label{sec:fidelity}
+EP013~\cite{ep013benchmark2026} tasks 16 frontier LLM agents (7 OpenAI, 5 Anthropic, 4 Google; plus 1 repeatability control \texttt{gpt\_6\_3\_astra\_run2} checked in $M=17$ sensitivity) to build and hyperopt Freqtrade strategies on 20 Binance USDT-M perpetual contracts (\texttt{ep013\_20}) at 1h/4h/1d timeframes under $1\times$ isolated leverage, $6$\,bps taker fees, real 8h funding rates, and \texttt{shift(1)} guards. We enforce one immutable cutoff $T_0=\text{2025-07-01}$: development $\mathcal{D}$ runs $\text{2021-01-01}$ to $\text{2025-06-30}$ (train/val split at $\text{2024-07-01}$), and held-out evaluation runs from $T_0$ to $\text{2026-12-01}$ (official EP013 daily MTM curves) or $\text{2026-11-30}$ (multi-universe/cost replays).
+
+Because EP013 publishes daily MTM curves only post-$T_0$, pre-$T_0$ auditing and cross-universe transfer require a verified replay engine. Our pure-Python causal simulator loads all 17 unmodified strategy files over official Binance archive OHLCV and 8h funding data and passes all three pre-registered fidelity gates:
+(i) \textbf{OOS Daily Fidelity} ($518$ common days vs.\ Freqtrade 2026.6): median daily return Pearson $r=0.9969$ (gate $\ge 0.95$, \textbf{PASS}), mean $r=0.9806$ (15/16 agents $>0.980$; one outlier, \texttt{claude\_fable\_5\_1}, $r=0.7722$ from intrabar stop-tie ordering);
+(ii) \textbf{OOS Ranking Fidelity}: Sharpe Spearman $\rho=0.9824$ (gate $\ge 0.90$, \textbf{PASS}), return $\rho=0.9735$; and
+(iii) \textbf{Independent Dev-Train Fidelity} ($\text{2021-01}$ to $\text{2024-06}$): simulated vs.\ official \texttt{train\_sharpe\_repro} $\rho=0.9206$ ($p=4.32\times 10^{-7}$; gate $\ge 0.90$, \textbf{PASS}), with exact DSR null-hurdle calibration ($\mathrm{SR}_0$ $\rho=1.0000$).
+To eliminate simulator drift on our primary benchmark (\cref{sec:primary_oos}), all post-$T_0$ primary meta-portfolios are scored directly on official EP013 daily MTM curves.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig2_forensics.pdf}
+  \caption{\textbf{Empirical failure triad ($M=16$ frozen LLM agents).} \textbf{(a)} Validation Sharpe negatively correlates with held-out OOS Sharpe ($\rho=-0.50$), with high-beta agents (red) collapsing worst. \textbf{(b)} Strictly ex-ante purged 9-block stability $S_{\mathrm{reg}}$ ($\rho=+0.76$) and composite audit $a_i$ (marker area, $\rho=+0.62$) separate surviving low-beta alpha before $T_0$. \textbf{(c)} OOS correlation matrix grouped by vendor: 16 agents compress to $N_{\mathrm{eff}}=4.94$ effective bets (top-3 PCs $68.3\%$), with cross-vendor correlation ($0.263$) exceeding within-vendor correlation ($0.236$).}
+  \label{fig:forensics}
+\end{figure*}
+
+\subsection{The Empirical Failure Triad}
+\label{sec:triad}
+Strictly pre-$T_0$ diagnostics uncover three coupled failure mechanisms (\cref{tab:forensics,fig:forensics}). Because agents share vendor lineages, we pair 5{,}000-resample 95\% bootstrap CIs with two-sided \emph{within-vendor-clustered} permutation $p$-values ($p_{\mathrm{vperm}}$, permuting strictly inside Anthropic, Google, and OpenAI clusters).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Ex-ante diagnostics ($<T_0$) vs.\ held-out EP013 OOS MTM Sharpe ($M=16$).} Standard validation Sharpe inverts while raw DSR fails; beta-residualized RAMA diagnostics yield cluster-robust rank correlation ($p_{\mathrm{vperm}}$: within-vendor permutation $p$).}
+  \label{tab:forensics}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Ex-Ante Diagnostic ($<T_0$) & $\rho$ & 95\% CI & $p_{\mathrm{asymp}}$ & $p_{\mathrm{vperm}}$ \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Published EP013 / Standard Predictors}} \\
+    Validation Sharpe ($\mathrm{SR}_{\mathrm{val}}$) & $-0.500$ & $[-0.840,\;0.000]$ & $0.0486$ & $0.1120$ \\
+    Train Sharpe ($\mathrm{SR}_{\mathrm{train}}$) & $+0.409$ & $[-0.055,\;+0.686]$ & $0.1159$ & $0.0432$ \\
+    Val$-$Train Spike ($\Delta\mathrm{SR}$) & $-0.644$ & $[-0.829,\;-0.269]$ & $0.0071$ & $\mathbf{0.0040}$ \\
+    Raw Validation DSR & $+0.144$ & $[-0.336,\;+0.629]$ & $0.5944$ & $0.5735$ \\
+    Verified Hyperopt Trials $K_i$ & $-0.411$ & $[-0.826,\;+0.225]$ & $0.1138$ & $0.3879$ \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Ex-Ante Beta \& RAMA Stage~1 Diagnostics (Ours)}} \\
+    Dev Market Beta ($\hat{\beta}_{\mathrm{dev}}$) & $-0.679$ & $[-0.920,\;-0.202]$ & $0.0038$ & $\mathbf{0.0054}$ \\
+    Residual Alpha DSR ($\mathrm{DSR}_\alpha$) & $+0.571$ & $[+0.109,\;+0.839]$ & $0.0210$ & $\mathbf{0.0112}$ \\
+    Purged Regime Stability ($S_{\mathrm{reg}}$) & $\mathbf{+0.765}$ & $[+0.457,\;+0.917]$ & $0.0006$ & $\mathbf{0.0034}$ \\
+    Composite Audit Score ($a_i$) & $+0.618$ & $[+0.205,\;+0.847]$ & $0.0108$ & $\mathbf{0.0038}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{1. Validation-Overfit Spikes and High PBO.}
+Validation Sharpe negatively correlates with OOS Sharpe ($\rho=-0.500$, $p_{\mathrm{asymp}}=0.0486$), though its CI reaches $0.000$ and $p_{\mathrm{vperm}}=0.1120$ is non-significant. In contrast, the validation-minus-train jump ($\mathrm{SR}_{\mathrm{val}}-\mathrm{SR}_{\mathrm{train}}$) is strongly cluster-robust ($\rho=-0.644$, $p_{\mathrm{vperm}}=0.0040$; $-0.750$ vs.\ OOS profit, $p_{\mathrm{vperm}}=0.0006$): heavy hyperopt budgets (up to $K_i=400$ epochs) produced validation spikes like \texttt{Claude Sonnet 5.5} ($\mathrm{SR}_{\mathrm{val}}=2.797\to\text{OOS }-1.213$). Purged 8-block CSCV~\cite{bailey2017pbo} strictly inside $\mathcal{D}$ ($70$ splits, 3-day purge) confirms $\mathrm{PBO}=78.57\%$ on raw returns (logit $-0.770$) and $92.86\%$ on residual returns.
+
+\paragraph{2. Persistent Ex-Ante Hidden Beta.}
+Development OLS beta $\hat{\beta}_{\mathrm{dev}}$ persists into OOS beta ($\rho=+0.8704$, $p=1.16\times 10^{-5}$, $p_{\mathrm{vperm}}=0.0010$) and predicts OOS Sharpe collapse ($\rho=-0.6794$, $p_{\mathrm{vperm}}=0.0054$). Because the validation year ($\text{2024-07}$ to $\text{2025-06}$) was a bull market, long-biased agents cleared raw single-window DSR ($\rho=+0.144$, $p_{\mathrm{vperm}}=0.5735$; \texttt{Top1\_DSR} loses $-2.10\%$, Sharpe $-0.009$) before collapsing in the $-43.99\%$ OOS drawdown.
+
+\paragraph{3. Cross-LLM Strategy Crowding.}
+Participation-ratio diagnostics ($N_{\mathrm{eff}}=(\sum_k\lambda_k)^2/\sum_k\lambda_k^2$) reveal that 16 independently written agents collapse to $N_{\mathrm{eff}}=4.04$ effective bets in $\mathcal{D}$ (top-3 PCs $66.74\%$) and $N_{\mathrm{eff}}=4.94$ out-of-sample (top-3 PCs $68.33\%$, max pairwise $r=0.804$; \cref{fig:forensics}c). Cross-vendor correlation ($0.2627$ OOS; $0.4044$ dev) matches or exceeds within-vendor correlation ($0.2357$ OOS; $0.4099$ dev), invalidating naive multi-vendor $1/N$ diversification ($-8.09\%$, Sharpe $-0.539$).

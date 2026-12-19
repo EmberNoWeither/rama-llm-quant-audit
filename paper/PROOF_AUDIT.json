@@ -1,0 +1,21 @@
+{
+  "audit_skill": "proof-checker",
+  "verdict": "PASS",
+  "reason_code": "PROOFS_VERIFIED",
+  "summary": "Both proofs are sound: KKT sign conventions, clip/multiplicative forms, the boundary -infinity derivative, the 1/w_max integer and K_max+1=M edge cases, and all inequality directions check out. Eq. (5) matches _solve_rama_qp term-by-term on the simplex, where CVXPY kl_div equals D_KL because its linear offset cancels, and the EP013 arithmetic (0.4292/15=2.86%, 12x2.86%=34.3%, 12 agents <1%) verifies against tab:all16. Only cosmetic nits (implicit order-statistic notation in Prop. 2, a post-solve Euclidean projection, and kl_div offset in the separate allow_cash variant).",
+  "audited_input_hashes": {
+    "sec/4_method.tex": "sha256:fb792f805f2e94a8ba9b76aff4c8d6340759853f5274a8c215b2f3111409ee0e",
+    "sec/X_suppl.tex": "sha256:18f6509eef402dc3829fbb34a483a254c0cabcf4174e4b7e3f7b1006d86d1ec4",
+    "../src/rama.py": "sha256:7ebd0b8f731aeeba5d65664ba6113838a4f9351cce73610cbb873c61853d4ecd"
+  },
+  "trace_path": "../.aris/traces/proof-checker/2026-12-19_run01/",
+  "thread_id": "08842a9e-a48f-4b13-b8a1-d3ad5160c646",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_family": "anthropic",
+  "reviewer_reasoning": null,
+  "executor_model": "gemini-3.1-pro",
+  "executor_family": "google",
+  "review_independence": "cross-family",
+  "acceptance_status": "accepted",
+  "generated_at": "2026-12-19T05:52:37Z"
+}

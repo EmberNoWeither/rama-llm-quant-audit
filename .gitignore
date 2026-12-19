@@ -1,0 +1,41 @@
+# External reference repos & local environments
+.external/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+
+# Large raw & processed market data caches (reproducible via scripts/fetch_data.py)
+data/raw/
+data/processed/
+*.feather
+*.parquet
+*.fthypt
+
+# LaTeX build artifacts (keep paper/main.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.brf
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/sec/*.aux
+
+# Local ARIS runtime state, symlinks into .external/aris, raw traces, and temporary bundles
+# (Curated ARIS provenance artifacts live in aris_artifacts/ and paper/*_AUDIT.json)
+.claude/
+.agents/
+.aris/
+paper/.aris/*_meta.json
+paper/.aris/claim_audit_bundle.md
+paper/.aris/prompts/
+paper/.aris/audit-verifier-report.json
+refine-logs/*-meta.json
+refine-logs/*_bundle.md
+review-stage/*-meta.json
+review-stage/*_bundle.md

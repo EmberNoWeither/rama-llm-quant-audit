@@ -1,0 +1,20 @@
+# ARIS Auto-Review Loop Summary (`review-stage/AUTO_REVIEW.md`)
+
+## Round 1 — Independent Cross-Family Review (`claude-opus-5-5`, `anthropic` family)
+- **Trace**: `.aris/traces/experiment-audit/2026-12-19_run01/` (Thread `2f9f9f59-f358-4d10-bb53-3bba695eefd6`)
+- **Code & Data Integrity Verdict**: `WARN` (`SELECTIVE_ABLATION_AND_OVERCLAIM`), **Look-ahead / Leakage: PASS**
+- **Venue Readiness Score**: `6.5 / 10` (`NEEDS_MORE_EXPERIMENTS` / reporting & telemetry fixes)
+
+### Itemized Critique Resolution Log
+| # | Reviewer Critique | Verification & Concrete Resolution |
+|---|---|---|
+| 1 | `Abl_NoAudit` ($\eta=0$) beats `RAMA_Full` on primary EP013 Sharpe (`0.8795` vs `0.7923`) and `unseen_a_20` (`2.028` vs `1.940`) and was omitted from the narrative. | **Resolved**: Added `Abl_NoAudit`, `Abl_L2_Anchor`, and `Audit_Prior_Only` across B3 expanding WF and B4 cost stress; transparently dissect the variance-compression vs. active-return / tail-protection trade-off (`RAMA_Full` wins total return on EP013 `+9.07%` vs `+7.17%`, Calmar `1.095` vs `1.059`, `unseen_a_20` return `+54.21%` vs `+43.84%`, and `unseen_b_20` crash Sharpe `-1.136` vs `-1.715`, while `Abl_NoAudit` wins benign-regime Sharpe via lower volatility `5.73%` vs `8.13%`). |
+| 2 | "#1 among all allocators" claim fails against `Audit_Prior_Only`, `Abl_NoAudit`, and single-strategy `Top1_DSR`/`Top1_Val` on `unseen_b_20` and expanding WF. | **Resolved**: Every rank statement in the manuscript explicitly names the exact comparator set (e.g., "highest Sharpe among the seven standard portfolio baselines on EP013 and `unseen_a_20`; highest Sharpe among all multi-strategy portfolio allocators on `unseen_b_20`"). |
+| 3 | 4 numeric misquotes (`SPA vs Zero`, grid max, one-point min, R3 Sharpe) and unpersisted leakage/$\pi$/break-even stats. | **Resolved**: Updated `scripts/run_experiments.py` to persist `weight_leakage_diagnostics`, `hyperparam_grid_summary`, `one_point_summary`, `p_asymptotic_sci`, and `breakeven_fee_bps_sharpe_zero` directly into `results/*.json`; updated `scripts/generate_figures.py` to read Fig. 3b directly from JSON; corrected every single number verbatim. |
+| 4 | Propositions 1 & 2 need formal statements, explicit assumptions on $\pi$ and $w_{\max}$, and rigorous proofs. | **Resolved**: Formalized Propositions 1 & 2 with exact assumptions ($\pi \in \Delta^{M-1}$, $\pi_i > 0$, $w_{\max} \in (1/M, 1)$) and complete KKT proofs in Section 4 and Supplementary Material, to be independently audited by `/proof-checker`. |
+| 5 | `Audit_Prior_Only` dominates raw Sharpe across all 3 post-$T_0$ universes when uncapped; justify `25%` cap as institutional constraint. | **Resolved**: Explicitly state that uncapped `Audit_Prior_Only` dominates raw Sharpe (`+1.121`, `+2.061`, `-0.592`) and cost resilience (`+0.445` at `20 bps`) by allocating `67.92%` to one model, motivating Stage 2 strictly as institutional diversification under $w_{\max}=0.25$. |
+| 6 | Report vendor-clustered $p=0.112$ for Validation-Sharpe Inversion ($\rho=-0.500$), state exact significant LW pairs, quote `Oracle_Best_Single` (`+1.302`), clarify default $(\tau,\kappa_\beta,\eta)=(2,2,1)$ pre-specification. | **Resolved**: All reported verbatim in Sections 3–5, citing `refine-logs/FINAL_PROPOSAL.md` pre-specification and nested dev CV (`< T_0`). |
+| 7 | Confirm walk-forward causality (no overlap-fitted prior) and explain `.fillna(0.0)`. | **Resolved**: Verified `scripts/run_experiments.py` recomputes `compute_exante_audit(..., t0_cutoff=y_start)` strictly $< y_{\text{start}}$ on each unseen universe, and verified `0` NaNs across all three replay CSVs; transparently disclosed pre-$T_0$ strategy-code macro overlap in `2024–2025H1` vs. pure double-OOS post-$T_0$ transfer. |
+
+## Post-Fix Readiness
+All 7 action items from the independent cross-family audit are verified against saved JSON artifacts; proceeding to CVPR 2026 manuscript drafting and the 4 mandatory submission-level cross-family audits (`proof-checker`, `paper-claim-audit`, `citation-audit`, `kill-argument`).

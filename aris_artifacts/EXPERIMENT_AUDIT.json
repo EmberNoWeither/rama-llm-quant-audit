@@ -1,0 +1,23 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "SELECTIVE_ABLATION_AND_OVERCLAIM",
+  "summary": "Independent cross-family audit confirmed strictly causal audit and simulator (PASS on look-ahead/leakage). Flagged 4 narrative misquotes, selective omission of Abl_NoAudit, broad #1 phrasing on unseen universes, unpersisted leakage diagnostics, and walk-forward/fillna checks. All issues resolved before manuscript drafting via verbatim JSON telemetry export and framing revisions.",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_family": "anthropic",
+  "reviewer_reasoning": null,
+  "executor_model": "gemini-3.1-pro",
+  "executor_family": "google",
+  "review_independence": "cross-family",
+  "acceptance_status": "accepted",
+  "thread_id": "2f9f9f59-f358-4d10-bb53-3bba695eefd6",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-19_run01/",
+  "generated_at": "2026-12-19T05:27:35Z",
+  "resolutions_applied": [
+    "Confirmed expanding walk-forward (2024-2026) recomputes compute_exante_audit strictly causally (< y_start, t0_cutoff=y_start) per year; documented indirect strategy-code macro overlap pre-T0 transparently.",
+    "Confirmed zero NaNs across all three replay datasets (ep013_dev_6bps, unseen_a_full_6bps, unseen_b_full_6bps); fillna(0.0) in src/rama.py is an inactive defensive guard.",
+    "Persisted exact weight_leakage_diagnostics, hyperparam_grid_summary, one_point_summary, p_asymptotic_sci, breakeven_fee_bps_sharpe_zero, and Abl_NoAudit/Abl_L2_Anchor/Audit_Prior_Only metrics across B3-B5 directly in results/*.json.",
+    "Corrected all four narrative misquotes (SPA vs Zero 1.1159/0.3221; grid max 0.9304; one-point min 0.6956; R3 return vs Sharpe ranking).",
+    "Reframed ablations transparently: reported Abl_NoAudit Sharpe advantage on EP013 (0.879 vs 0.792) and unseen_a_20 (2.028 vs 1.940) alongside RAMA_Full return, Calmar, leakage reduction, and unseen_b_20 crash resilience (-1.136 vs -1.715); explicitly scoped comparator lists for all rank claims."
+  ]
+}

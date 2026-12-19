@@ -1,0 +1,32 @@
+## Proof audit (independent referee)
+
+### Proposition 1, Part 1 — $L_2$ additive leakage
+- Lagrangian sign convention is consistent: $-\nu(\sum w_i-1)-\sum\lambda_iw_i+\sum\mu_i(w_i-w_{\max})$ with $\lambda_i,\mu_i\ge0$ gives $w_i-\pi_i-\nu^*-\lambda_i+\mu_i=0$, hence by complementary slackness $w_i=\mathrm{clip}_{[0,w_{\max}]}(\pi_i+\nu^*)$, and $g(\nu)=\sum_i\mathrm{clip}_{[0,w_{\max}]}(\pi_i+\nu)$ is continuous, non-decreasing (uniquely rooted at level 1).
+- $g(0)=\sum_i\min(w_{\max},\pi_i)=\sum_i\pi_i-\sum_{i\in C_0}(\pi_i-w_{\max})=1-\Delta_{\mathrm{ex}}<1$ is correct; since $g(0)<1=h(\nu^*)$ and $g$ is non-decreasing, $\nu^*>0$, so the lower clip never binds and $w_i^{L_2}=\min(w_{\max},\pi_i+\nu^*)$.
+- $|C_0|w_{\max}<\sum_{C_0}\pi_i\le1<Mw_{\max}$ correctly implies $M-|C_0|\ge1$; the bound chain $1=\sum w_i\le \sum_{C_0}w_{\max}+\sum_{\neg C_0}(\pi_i+\nu^*)=1-\Delta_{\mathrm{ex}}+(M-|C_0|)\nu^*$ is algebraically right and gives $\nu^*\ge\Delta_{\mathrm{ex}}/(M-|C_0|)$.
+- $U_{L_2}\neq\emptyset$ ("otherwise $1=Mw_{\max}>1$") is valid; for $j\in U_{L_2}$, $w_j=\pi_j+\nu^*>\nu^*\ge \Delta_{\mathrm{ex}}/(M-|C_0|)$, uniform (independent of $\pi_j$) and strictly positive. Edge case $\pi_i=w_{\max}$ excluded from $C_0$ but harmless. **Correct.**
+
+### Proposition 1, Part 2 — KL support preservation
+- $\mathcal{W}$ relative interior ($u=\frac1M\mathbf 1$, $0<1/M<w_{\max}$) gives Slater; $K_{\max}+1=\lceil1/w_{\max}\rceil\in[2,M]$ since $1<1/w_{\max}<M$. Correct.
+- Boundary derivative: $\frac{d}{d\varepsilon}[\varepsilon\log(\varepsilon/\pi_j)]=\log(\varepsilon/\pi_j)+1$, the $+1$'s cancel in the two-term difference, leaving $\log(\varepsilon/\pi_j)-\log(w_k/\pi_k)\to-\infty$; legitimate, feasible direction, contradicts optimality ⇒ $w_i^{\mathrm{KL}}>0$, $\lambda_i=0$.
+- KKT $\log(w_i/\pi_i)+1-\alpha+\mu_i=0$, $\gamma^*=e^{\alpha-1}$ and complementary slackness correctly give $w_i=\min(w_{\max},\gamma^*\pi_i)$; $h(1)=1-\Delta_{\mathrm{ex}}<1$ ⇒ $\gamma^*>1$.
+- $\gamma_0=w_{\max}/\pi_{(K_{\max}+1)}$, $S_+$ of $K_{\max}+1$ largest: for $i\in S_+$, $\gamma_0\pi_i\ge w_{\max}$, so $\sum_{S_+}\min = (K_{\max}+1)w_{\max}\ge1$. If $K_{\max}+1<M$, the remaining strictly positive terms give $h(\gamma_0)>(K_{\max}+1)w_{\max}\ge1$ (this remains strict in the boundary case $1/w_{\max}\in\mathbb Z$, where $(K_{\max}+1)w_{\max}=1$); if $K_{\max}+1=M$, $h(\gamma_0)=Mw_{\max}>1$ because $w_{\max}>1/M$. Both cases valid ⇒ $\gamma^*<\gamma_0$ ⇒ $w_j^{\mathrm{KL}}\le\gamma^*\pi_j<\frac{w_{\max}}{\pi_{(K_{\max}+1)}}\pi_j$. **Correct.**
+
+### Proposition 2, Part 1 — Hessian match
+$\nabla^2\Phi_{\mathrm{KL}}(w)=\frac{\eta\bar\sigma^2}{M}\mathrm{diag}(1/w_i)$, at $u$ gives $\eta\bar\sigma^2 I_M$; $\nabla^2\Phi_{L_2}=\eta\bar\sigma^2 I_M$; $\partial^2_{w_j}\Phi_{\mathrm{KL}}=\eta\bar\sigma^2/(Mw_j)\to\infty$. **Correct.**
+
+### Proposition 2, Part 2 — tail bound
+- Strict convexity from strictly convex KL on compact $\mathcal{W}$ (unique $w^*$); gradient bound $|g_i|\le\max_{a,b}|\hat\Sigma_{ab}|+\kappa_\beta\hat\sigma_m^2\|\hat\beta\|_\infty^2=G_t$ uses $\sum_l w_l=1$ — correct.
+- Positivity: for $w_j^*=0$ the one-sided directional derivative of $R_t+c_{\mathrm{turn}}\|\cdot\|_1$ is bounded by $2G_t+2c_{\mathrm{turn}}$ (smooth part $g\cdot(e_j-e_k)$, $\partial\|\cdot\|_1\subseteq[-1,1]^M$), while $\Phi_{\mathrm{KL}}$ gives $-\infty$; contradiction.
+- $|C^*|w_{\max}=1-\sum_{U^*}w_k^*<1$ ⇒ $|C^*|\le K_{\max}$; pigeonhole over top $K_{\max}+1$ indices gives some index in $U^*$ and hence $\sum_{U^*}\pi_k\ge\pi_{(K_{\max}+1)}>0$. Valid.
+- KKT sign convention: $g_i+c_{\mathrm{turn}}s_i+\frac{\eta\bar\sigma^2}{M}(\log(w_i^*/\pi_i)+1)-\alpha+\mu_i=0$, $\mu_i\ge0$, $\mu_k=0$ for $k\in U^*$, $s\in\partial\|\cdot\|_1\subseteq[-1,1]^M$. Subtracting eq. $j$ from eq. $k$ gives exactly $\frac{\eta\bar\sigma^2}{M}\log\frac{w_j^*\pi_k}{\pi_jw_k^*}=(g_k-g_j)+c_{\mathrm{turn}}(s_k-s_j)-\mu_j\le2G_t+2c_{\mathrm{turn}}$; exponentiation gives $w_j^*\pi_k\le w_k^*\pi_j e^{B_t}$, $B_t=2M(G_t+c_{\mathrm{turn}})/(\eta\bar\sigma^2)$. Summing over $U^*$ and dividing by $\sum_{U^*}\pi_k\ge\pi_{(K_{\max}+1)}$ (inequality direction correct) yields the stated bound. **Correct.**
+
+### Fidelity to `src/rama.py::_solve_rama_qp`
+Term-by-term match to Eq. (5): $\tfrac12w^\top\hat\Sigma w$ (`quad_form` on the $\ge10^{-6}$ repaired PSD covariance), $\tfrac12\kappa_\beta\hat\sigma_{m,t}^2(\hat\beta_t^\top w)^2$, $\frac{\eta}{M}\bar\sigma^2\Sigma_i\mathrm{kl\_div}(w_i,\pi_{\mathrm{safe},i})$ with $\bar\sigma^2=\mathrm{tr}(\hat\Sigma)/M$, $c_{\mathrm{turn}}\|w-w_{t-1}\|_1$ (with $c_{\mathrm{turn}}=0$ at $T_0$, line 378), constraints $w\ge0$, $w\le w_{\max}$, $\sum w=1$ (default `allow_cash=False`). CVXPY's $\mathrm{kl\_div}(x,y)=x\log(x/y)-x+y$ differs from $D_{\mathrm{KL}}$ by $\sum y-\sum x$, which is exactly $0$ on $\sum w=1=\sum\pi_{\mathrm{safe}}$ — so on Eq. (5)'s domain it **equals** $D_{\mathrm{KL}}$ (including $w_i=0$, $0\log0:=0$). Minor, non-fatal notes: the post-solve Euclidean `_project_capped_simplex` means returned weights are a cleanup of a conic solution, not exactly the KKT point; for the non-Eq. (5) `allow_cash` branch ($\sum w\le1$) the identity fails by an extra $\frac{\eta}{M}\bar\sigma^2(1-\sum w)$ term; $\pi_{(K_{\max}+1)}$ in Prop. 2's statement is inherited from Prop. 1 without restating the order-statistic notation.
+
+### EP013 numerical check
+$0.6792-0.25=0.4292$; $0.4292/15=0.028613\to 2.86\%$; $12\times0.028613=0.3434\to34.3\%$. `tab:all16` contains exactly 12 values $<1\%$ (0.04, 0.02, 0.00, 0.58, 0.00, 0.20, 0.82, 0.00, 0.00, 0.00, 0.00, 0.04). Since $w_{\max}=0.25\ge\nu^*$, the floor $w_j\ge\min(w_{\max},\nu^*)=\nu^*$ also covers any capped agent, so the "at least" claim is robust. Numbers consistent.
+
+```json
+{"audit_skill": "proof-checker", "verdict": "PASS", "reason_code": "PROOFS_VERIFIED", "summary": "Both proofs are sound: KKT sign conventions, clip/multiplicative forms, the boundary -infinity derivative, the 1/w_max integer and K_max+1=M edge cases, and all inequality directions check out. Eq. (5) matches _solve_rama_qp term-by-term on the simplex, where CVXPY kl_div equals D_KL because its linear offset cancels, and the EP013 arithmetic (0.4292/15=2.86%, 12x2.86%=34.3%, 12 agents <1%) verifies against tab:all16. Only cosmetic nits (implicit order-statistic notation in Prop. 2, a post-solve Euclidean projection, and kl_div offset in the separate allow_cash variant)."}
+```

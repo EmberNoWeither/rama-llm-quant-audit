@@ -1,0 +1,48 @@
+% CVPR 2026 Paper Template; see https://github.com/cvpr-org/author-kit
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% PAPER TYPE
+% Switch to \usepackage[review]{cvpr} for anonymous double-blind review,
+% or \usepackage{cvpr} for camera-ready without page numbers.
+\usepackage[pagenumbers]{cvpr}
+
+% Import additional packages in the preamble file, before hyperref
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+%%%%%%%%% PAPER ID
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+%%%%%%%%% TITLE
+\title{Auditing the Backtest Mirage: Ex-Ante Overfitting Forensics and Support-Preserving Meta-Allocation for LLM-Generated Trading Strategies}
+
+%%%%%%%%% AUTHORS (Replace placeholder with your name/affiliation before final submission)
+\author{Anonymous Author\\
+Course Research Submission (Built with ARIS Cross-Family Audit Workflow)\\
+{\tt\small https://github.com/<your-username>/rama-llm-quant-audit}
+}
+
+\begin{document}
+\maketitle
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_forensics}
+\input{sec/4_method}
+\input{sec/5_experiments}
+\input{sec/6_conclusion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+\input{sec/X_suppl}
+
+\end{document}
