@@ -14,7 +14,8 @@ data/processed/
 *.parquet
 *.fthypt
 
-# LaTeX build artifacts (keep paper/main.pdf)
+# LaTeX build artifacts (keep paper/main.pdf; ignore local signed submission copy)
+paper/main_submission.pdf
 paper/*.aux
 paper/*.bbl
 paper/*.blg

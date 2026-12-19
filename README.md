@@ -4,7 +4,13 @@
 [![ARIS Assurance](https://img.shields.io/badge/ARIS%20Submission%20Audit-Accepted%20(Cross--Family)-brightgreen)](aris_artifacts/audit-verifier-report.json)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](requirements.txt)
 
-Official code, reproducible data/backtest pipeline, saved experimental outputs, and cross-family [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) audit artifacts for the paper:
+> **Course Assignment Disclaimer / 课程作业声明**  
+> **This repository is created strictly to fulfill a course final assignment requirement demonstrating an automated ARIS paper-building workflow. It is NOT a rigorous, peer-reviewed academic research work, nor does it constitute financial or investment advice.**  
+> **本仓库为课程期末作业要求提交的代码与论文仓库，用于演示 ARIS 自动化科研构建流程，并非严谨的学术研究工作，亦不构成任何投资建议。**
+
+- **Repository**: https://github.com/EmberNoWeither/rama-llm-quant-audit
+
+Course assignment code, reproducible data/backtest pipeline, saved experimental outputs, and cross-family [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) audit artifacts for the paper:
 
 > **Auditing the Backtest Mirage: Ex-Ante Overfitting Forensics and Support-Preserving Meta-Allocation for LLM-Generated Trading Strategies**  
 > Compiled PDF: [`paper/main.pdf`](paper/main.pdf) (8-page CVPR 2026 main body + References + 3-page Supplementary Material with complete proofs)
